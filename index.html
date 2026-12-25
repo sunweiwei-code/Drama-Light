@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>剧光 DRAMA LIGHT · 短剧内容观察与检索</title>
+<meta name="description" content="以 2026 年 1–11 月 B 站 4,891 条短剧正片为样本，呈现题材格局、播放分布与观众偏好，并支持按条件检索与自然语言提问。">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+
+<div class="sky">
+  <div class="sun"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+  <div class="cloud c4"></div>
+  <div class="leak leak-a"></div>
+  <div class="leak leak-b"></div>
+  <div class="leak leak-c"></div>
+</div>
+<div class="grain"></div>
+<div class="motes" id="motes"></div>
+
+<div class="shell">
+
+  <!-- ============================================================ 左轨 -->
+  <aside class="rail">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="markGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2e86d9"/>
+            <stop offset="55%" stop-color="#63b6e8"/>
+            <stop offset="100%" stop-color="#2aa79b"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring" cx="20" cy="20" r="17.5"/>
+        <path class="blade" d="M20 7.5 L30.5 13.8 L30.5 26.2 L20 32.5 L9.5 26.2 L9.5 13.8 Z"/>
+        <circle cx="20" cy="20" r="5.2" fill="rgba(46,134,217,.14)" stroke="rgba(46,134,217,.5)" stroke-width="1"/>
+        <circle cx="20" cy="20" r="1.6" fill="#2e86d9"/>
+      </svg>
+      <div class="brand-txt">
+        <b>剧光</b>
+        <span>DRAMA LIGHT</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-view="overview">
+        <span class="idx">01</span>
+        <span><span class="zh">内容全景</span><span class="en">Overview</span><span class="qs">规模 · 构成 · 走势</span></span>
+      </button>
+      <button class="nav-item" data-view="compass">
+        <span class="idx">02</span>
+        <span><span class="zh">题材分布</span><span class="en">Genres</span><span class="qs">题材 · 热度 · 节律</span></span>
+      </button>
+      <button class="nav-item" data-view="anatomy">
+        <span class="idx">03</span>
+        <span><span class="zh">热门规律</span><span class="en">Insights</span><span class="qs">播放 · 标题 · 互动</span></span>
+      </button>
+      <button class="nav-item" data-view="atlas">
+        <span class="idx">04</span>
+        <span><span class="zh">相似内容</span><span class="en">Similar</span><span class="qs">同类作品分布</span></span>
+      </button>
+      <button class="nav-item" data-view="oracle">
+        <span class="idx">05</span>
+        <span><span class="zh">智能问答</span><span class="en">Ask</span><span class="qs">自然语言查数</span></span>
+      </button>
+    </nav>
+
+    <div class="rail-foot">
+      <div class="live"><i></i>数据快照 · <span id="railSnap">—</span></div>
+      <div>数据来源：B 站公开接口</div>
+      <div>2026 年 1–11 月</div>
+    </div>
+  </aside>
+
+  <!-- ============================================================ 主区 -->
+  <main class="main" id="main">
+    <header class="topbar">
+      <div class="crumb">
+        <span class="no" id="viewNo">01</span>
+        <h1 id="viewTitle">总览看板</h1>
+        <span class="sub" id="viewSub">Overview</span>
+      </div>
+
+      <div class="filters">
+        <div class="field">
+          <label for="f-cat">题材</label>
+          <select id="f-cat"><option value="all">全部题材</option></select>
+        </div>
+        <div class="snap">
+          <b id="snapN">—</b>
+          <span>当前样本</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="views">
+
+      <!-- ======================================================== ① 总览 -->
+      <section class="view on" id="view-overview">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">2026 年度 · B 站短剧内容观察</p>
+            <h2>短剧正在长出<br><em>新的形状</em></h2>
+            <p class="lede">
+              本平台以 B 站 <b>4,891</b> 条短剧正片为样本（2026 年 1–11 月），呈现题材格局、播放分布与观众偏好，
+              并提供按条件检索与自然语言提问两种查询方式。
+            </p>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <span class="qno">01</span>
+            <div class="sh-txt">
+              <h3>短剧内容的规模、构成与走势</h3>
+              <p>三张卡片分别给出样本的 AI 生成占比、播放中位数，以及手搓与 AI 的播放水平差距</p>
+            </div>
+            <span class="rule"></span>
+          </div>
+          <div class="frames">
+            <div class="frame">
+              <span class="fk">AI 生成占比</span>
+              <span class="fv" id="fr-ai">—</span>
+              <span class="fn" id="fr-ai-n">样本中由 AI 生成<br>的内容比例</span>
+            </div>
+            <div class="frame">
+              <span class="fk">播放中位数</span>
+              <span class="fv" id="fr-med">—</span>
+              <span class="fn">单条作品的<br>播放中位数</span>
+            </div>
+            <div class="frame">
+              <span class="fk">手搓与 AI</span>
+              <span class="fv" id="fr-gap">—</span>
+              <span class="fn">手搓播放中位数<br>相当于 AI 的倍数</span>
+            </div>
+            <div class="glow"></div>
+          </div>
+        </div>
+
+        <div class="section" id="ov-q1" style="scroll-margin-top:84px">
+          <div class="section-head">
+            <span class="qno">Q1</span>
+            <div class="sh-txt">
+              <h3>这些内容由什么构成？</h3>
+              <p>左图按题材统计作品数；右图把全部剧集按「AI 生成／手搓」与「单集／合集」拆分为四部分</p>
+            </div>
+            <span class="rule"></span>
+          </div>
+          <div class="grid g-2">
+            <figure class="card chart-card" style="margin:0">
+              <div class="chart-head"><span class="no">FIG 1-1</span><span class="n" id="n-cat">n —</span></div>
+              <div class="chart" id="c-cat" style="height:360px"></div>
+              <figcaption>各题材作品数：按作品数量排序
+                <span class="note">条形长度表示当前筛选范围内的作品数量；灰色「基准池」为题材不可辨的混合内容，仅作参照、不参与排名。悬停可查看该题材的播放中位数。</span>
+              </figcaption>
+            </figure>
+            <figure class="card chart-card" style="margin:0">
+              <div class="chart-head"><span class="no">FIG 1-2</span><span class="n" id="n-mix">n —</span></div>
+              <div class="chart" id="c-mix" style="height:360px"></div>
+              <figcaption>内容构成：AI 与手搓 × 单集与合集
+                <span class="note">统计范围为当前筛选下的全部剧集样本。<b>单集</b>：一条视频即一个独立故事。<b>合集</b>：多集被打包成一条内容。一条合集记录对应整部剧，与单集不是同一个统计口径——合集时长中位约 126 分钟、单集约 4 分钟，两者的播放量不宜直接比较。</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="take"><span class="lb">结论</span><p id="nt-ov1">—</p></div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <span class="qno">Q2</span>
+            <div class="sh-txt">
+              <h3>内容变多了，播放是否同步上升？</h3>
+              <p>左图柱形为当月样本中的作品数量，折线为播放中位数；右图为 AI 生成内容的占比变化</p>
+            </div>
+            <span class="rule"></span>
+          </div>
+          <div class="grid g-2">
+            <figure class="card chart-card" style="margin:0">
+              <div class="chart-head"><span class="no">FIG 1-3</span><span class="n" id="n-trend">n —</span></div>
+              <div class="chart" id="c-trend"></div>
+              <figcaption>月度样本中的作品数量与播放中位数（2026 年 1–11 月）
+                <span class="note">仅使用按月分层抽样的 3,700 条面板数据（每月 285–385 条）：每月采集配额相近，柱高反映当月样本中剧集的占比，不等于全平台供给量；近期内容更容易被检索到，若混入全部样本会形成假增长。</span>
+              </figcaption>
+            </figure>
+            <figure class="card chart-card" style="margin:0">
+              <div class="chart-head"><span class="no">FIG 1-4</span><span class="n" id="n-ai">n —</span></div>
+              <div class="chart" id="c-ai"></div>
+              <figcaption>AI 生成内容占比的月度变化</figcaption>
+            </figure>
+          </div>
+          <div class="take"><span class="lb">结论</span><p id="nt-ov3">—</p></div>
+        </div>
+      </section>
+
+      <!-- ======================================================== ② 题材分布 -->
+      <section class="view" id="view-compass">
+        <div class="brief">
+          <div class="bcol">
+            <span class="lb">本页内容</span>
+            <h4>各题材的内容量<br>与播放水平如何？</h4>
+          </div>
+          <div class="bcol b-take">
+            <span class="lb">图表说明</span>
+            <p>四象限的横轴为<b>作品数量</b>，纵轴为<b>播放中位数</b>，两条虚线取样本 ≥100 条的 8 个题材的中位数。
+              左上内容少而播放高，右上内容多而播放高，右下内容多而播放低，左下内容少而播放低。</p>
+          </div>
+        </div>
+
+        <div class="section" style="margin-top:8px">
+          <div class="section-head">
+            <span class="qno">Q1</span>
+            <div class="sh-txt">
+              <h3>各题材处在什么位置？</h3>
+              <p>气泡面积表示总播放量；虚线为各题材的作品数量与播放中位数水平</p>
+            </div>
+            <span class="rule"></span>
+          </div>
+          <figure class="card chart-card" style="margin:0">
+            <div class="chart-head"><span class="no">FIG 2-1</span><span class="n" id="n-quad">n —</span></div>
+            <div class="chart tall" id="c-quad"></div>
+            <figcaption>题材分布：作品数量与播放中位数
+              <span class="note" id="quad-note">未筛选时显示样本 ≥100 条的 8 个题材与基准池。选择某一题材后图里只保留该点。灰色「基准池」为题材未标注的混合内容，仅作位置参照，不参与中位线与题材比较。</span>
+            </figcaption>
+          </figure>
+          <div class="take"><span class="lb">结论</span><p id="nt-cp1">—</p></div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <span class="qno">Q2</span>
+            <div class="sh-txt">
+              <h3>各题材的强弱项在哪里？</h3>
+              <p>六个维度均为 8 个题材（样本 ≥100 条）之间的百分位，100 分为最高、50 分为中位；基准池只作位置参照，不参与百分位比较</p>
+            </div>
+            <span class="rule"></span>
+          </div>
+          <div class="grid g-2">
+            <figure class="card chart-card" style="margin:0">
+              <div class="chart-head"><span class="no">FIG 2-2</span></div>
+              <div class="select-row" id="radar-pick"></div>
+              <div class="chart tall" id="c-radar"></div>
+              <figcaption>题材六维对比：作品量 / 播放 / 互动 / 合集率 / AI 占比 / 时长
+                <span class="note">默认为「全部题材」，8 个题材同图对照；上方标签可多选，勾中几个就并列几个，未勾选的转为灰色作为参照，再点一次取消。半径越长表示该项越强，覆盖面积大并不代表整体更好。</span>
+              </figcaption>
+            </figure>
+            <figure class="card chart-card pin" style="margin:0">
+              <div class="chart-head"><span class="no">FIG 2-3</span><span class="n" id="n-heat">n —</span></div>
+              <div class="chart tall" id="c-heat" style="height:452px"></div>
+              <figcaption>上线时间分布：星期 × 时段的中位播放
+                <span class="note">统计当前范围内的全部剧集内容（未筛选时 4,891 条，含基准池与 4 个样本不足 100 条的题材）；时段按 6 小时合并为凌晨、上午、下午、夜间四段，颜色越深表示该时段上线的作品播放中位数越高。</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="take"><span class="lb">结论</span><p id="nt-cp2">—</p></div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <span class="qno">Q3</span>
+            <div class="sh-txt">
+              <h3>单集时长集中在什么范围？</h3>
+              <p>箱体表示 25%–75% 分位区间；只统计单集，避免合集（一条对应整部剧）拉低单条播放</p>
+            </div>
+            <span class="rule"></span>
+          </div>
+          <div class="grid g-2">
+            <figure class="card chart-card" style="margin:0">
+              <div class="chart-head"><span class="no">FIG 2-4</span><span class="n" id="n-dur">n —</span></div>
+              <div class="chart" id="c-dur"></div>
+              <figcaption>单集在不同时长区间的播放分布（横轴单位为分钟；区间内样本少于 5 条不出图）
+              <span class="note">样本为当前范围内的单集，时长按上线时长计，不含合集。</span>
+            </figcaption>
+            </figure>
+            <div class="card insight">
+              <span class="tag">结论</span>
+              <p id="dur-read">—</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== ③ 热门规律 -->
+      <section class="view" id="view-anatomy">
+        <div class="brief">
+          <div class="bcol">
+            <span class="lb">本页内容</span>
+            <h4>高播放的作品<br>有哪些共同特征？</h4>
+          </div>
+          <div class="bcol b-take">
+            <span class="lb">图表说明</span>
+            <p>洛伦兹曲线越靠近右下角，说明播放越集中在少数作品；帕累托图统计头部 20% 创作者贡献的播放占比。
+              其后依次呈现标题用词与播放的关系、AI 与手搓内容的互动构成，并支持按条件筛选作品。</p>
+          </div>
+        </div>
+
+        <div class="section" style="margin-top:8px">
+          <div class="section-head">
+            <span class="qno">Q1</span>
+            <div class="sh-txt">
+              <h3>播放量集中在少数作品上吗？</h3>
+              <p>左图对角线代表完全平均分布，曲线越弯表示越集中；右图统计头部 20% 创作者贡献的播放占比</p>
+            </div>
+            <span class="rule"></span>
+          </div>
+          <div class="grid g-2">
+            <figure class="card chart-card" style="margin:0">
+              <div class="chart-head"><span class="no">FIG 3-1</span><span class="n" id="n-lorenz">n —</span></div>
+              <div class="chart" id="c-lorenz"></div>
+              <figcaption>播放量洛伦兹曲线：前 1% 的作品获得近半数播放</figcaption>
+            </figure>
+            <figure class="card chart-card" style="margin:0">
+              <div class="chart-head"><span class="no">FIG 3-2</span><span class="n" id="n-pareto">n —</span></div>
+              <div class="chart" id="c-pareto"></div>
+              <figcaption>创作者集中度：头部 20% 账号贡献的播放占比</figcaption>
+            </figure>
+          </div>
+          <div class="take"><span class="lb">结论</span><p id="nt-an1">—</p></div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <span class="qno">Q2</span>
+            <div class="sh-txt">
+              <h3>标题中哪些词与高播放相关？</h3>
+              <p>出现次数多的词，不等于能带来播放的词——左图按出现次数，右图按播放中位数的倍数</p>
+            </div>
+            <span class="rule"></span>
+          </div>
+          <div class="grid g-2">
+            <figure class="card chart-card" style="margin:0">
+              <div class="chart-head"><span class="no">FIG 3-3</span></div>
+              <div class="chart tall" id="c-cloud"></div>
+              <figcaption>标题高频词：字号表示命中该词的标题数量
+                <span class="note">按全部 4,891 条统计，不随顶部题材筛选变动；点击任一词语，右图显示含该词作品的播放中位数相对全样本中位数的倍数。</span>
+              </figcaption>
+            </figure>
+            <figure class="card chart-card" style="margin:0">
+              <div class="chart-head"><span class="no">FIG 3-4</span><span class="n" id="n-lift">n —</span></div>
+              <div class="chart tall" id="c-lift"></div>
+              <figcaption>用词与播放：倍数为 1 表示与整体持平，大于 1 表示含该词的作品播放更高
+                <span class="note">词频与提升度按全部 4,891 条一次性算好，不随顶部题材筛选重算；点的大小表示命中该词的标题数量。</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="take"><span class="lb">结论</span><p id="nt-an2">—</p></div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <span class="qno">Q3</span>
+            <div class="sh-txt">
+              <h3>AI 与手搓内容，观众互动是否不同？</h3>
+              <p>四项互动占比合计为 100%，仅统计播放量大于 0 的样本</p>
+            </div>
+            <span class="rule"></span>
+          </div>
+          <div class="grid g-2">
+            <figure class="card chart-card" style="margin:0">
+              <div class="chart-head"><span class="no">FIG 3-5</span><span class="n" id="n-int">n —</span></div>
+              <div class="chart" id="c-int"></div>
+              <figcaption>AI 与手搓内容的互动构成：点赞 / 弹幕 / 评论 / 收藏</figcaption>
+            </figure>
+            <div class="card insight">
+              <span class="tag">结论</span>
+              <p id="int-read">—</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <span class="qno">Q4</span>
+            <div class="sh-txt">
+              <h3>按条件筛选作品</h3>
+              <p>选择题材、时长与制作方式，查看该区间的作品数量与播放水平</p>
+            </div>
+            <span class="rule"></span>
+          </div>
+          <div class="grid g-2">
+            <div class="card craft">
+              <div class="row">
+                <label for="m-cat">题材 <output id="m-cat-v"></output></label>
+                <select id="m-cat"></select>
+              </div>
+              <div class="row">
+                <label for="m-dur">单集时长 <output id="m-dur-v">8 分钟</output></label>
+                <input type="range" id="m-dur" min="1" max="120" value="8" step="1">
+              </div>
+              <div class="row">
+                <label>内容形态</label>
+                <div class="toggle-row" id="m-form">
+                  <button class="chip on" data-s="0">单集</button>
+                  <button class="chip" data-s="1">合集</button>
+                  <button class="chip ghost on" data-ai="1">AI 生成</button>
+                  <button class="chip ghost" data-ai="0">手搓</button>
+                </div>
+              </div>
+              <button class="btn" id="m-run">查找这一区间</button>
+            </div>
+            <div class="card insight">
+              <span class="tag">同类数据</span>
+              <div class="result" style="border:0;padding:0">
+                <div class="big" id="m-med">—<small>次 · 播放中位数</small></div>
+                <div class="lines" id="m-lines"></div>
+              </div>
+              <p style="margin-top:16px" id="m-note">选择题材与时长，查看该区间作品的数量与播放水平。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== ④ 相似内容 -->
+      <section class="view" id="view-atlas">
+        <div class="brief">
+          <div class="bcol">
+            <span class="lb">本页内容</span>
+            <h4>相似的作品<br>如何聚集在一起？</h4>
+          </div>
+          <div class="bcol b-take">
+            <span class="lb">图表说明</span>
+            <p>每个点代表一部作品，六个形态特征被压缩为两个维度，<b>距离越近表示形态越相似</b>。
+              点选任一作品，右侧显示其标题、创作者、题材与播放数据。</p>
+          </div>
+        </div>
+
+        <div class="section" style="margin-top:8px">
+          <div class="section-head">
+            <span class="qno">Q1</span>
+            <div class="sh-txt">
+              <h3>这些作品大致分成几类？</h3>
+              <p>横纵轴为 PCA 前两个主成分，合计解释 57.6% 的形态差异；颜色为 K-means 四类聚类结果</p>
+            </div>
+            <span class="rule"></span>
+          </div>
+          <div class="grid atlas">
+            <figure class="card chart-card" style="margin:0">
+              <div class="chart-head"><span class="no">FIG 4-1</span></div>
+              <div class="chart" id="c-pca" style="height:440px"></div>
+              <figcaption>内容形态地图（PCA 前两个主成分）：点越大表示播放越高
+                <span class="note">样本为 4,891 条剧情正片；制作教程、颜值氛围、解说资讯在建表时已整体剔除，不会出现在地图上。聚类只使用时长、播放、互动率、标题长度、是否合集、是否 AI 六项形态特征，与题材无关。</span>
+              </figcaption>
+            </figure>
+            <div class="card insight" style="padding:20px">
+              <span class="tag">当前作品</span>
+              <div class="detail empty" id="pt-detail">点选左侧任一作品</div>
+              <div style="margin-top:18px">
+                <span class="tag">内容分群</span>
+                <div class="lines" id="cl-list" style="display:grid;gap:10px;margin-top:10px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <span class="qno">Q2</span>
+            <div class="sh-txt">
+              <h3>哪些题材常被同时标注？</h3>
+              <p>节点为题材标签，连线越粗表示两个标签同时出现在同一作品上的次数越多</p>
+            </div>
+            <span class="rule"></span>
+          </div>
+          <figure class="card chart-card" style="margin:0">
+            <div class="chart-head"><span class="no">FIG 4-2</span><span class="n" id="n-graph">—</span></div>
+            <div class="chart" id="c-graph" style="height:420px"></div>
+            <figcaption>标签共现：哪些题材常被同时标注
+              <span class="note">共现次数按全部 4,891 条作品的题材标签两两统计，与 Q1 的形态聚类相互独立。</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ======================================================== ⑤ 智能问答 -->
+      <section class="view" id="view-oracle">
+        <div class="brief">
+          <div class="bcol">
+            <span class="lb">本页内容</span>
+            <h4>可以直接用<br>自然语言提问</h4>
+          </div>
+          <div class="bcol b-take">
+            <span class="lb">图表说明</span>
+            <p>问题会被翻译为一组查询参数（右侧实时显示），再由本地数据计算得出结果，因此离线亦可使用，
+              也不会生成未经计算的数据。无法识别的问题会明确提示，而非给出猜测性答案。</p>
+          </div>
+        </div>
+
+        <div class="section" style="margin-top:8px">
+          <div class="grid oracle">
+            <div class="card chat">
+              <div class="chat-log" id="chat-log"></div>
+              <div class="presets" id="presets"></div>
+              <div class="chat-input">
+                <input id="ask" type="text" placeholder="请输入问题，例如：哪个题材的播放量最高？" autocomplete="off">
+                <button class="btn" id="ask-btn">提问</button>
+              </div>
+            </div>
+
+            <div style="display:grid;gap:18px;align-content:start">
+              <div class="card side-note">
+                <h4>查询参数</h4>
+                <p>自然语言仅被翻译为下列参数，所有数值均由本地记录确定性地计算得出，不经过模型生成。</p>
+                <pre class="code" id="paramBox">{ }</pre>
+              </div>
+              <div class="card side-note">
+                <h4>数据范围</h4>
+                <p>问答基于全样本 4,891 条剧集记录，不受顶部题材筛选影响；其中互动类结论取自 4,867 条播放量大于 0 的样本（点赞 / 弹幕 / 评论 / 收藏）。</p>
+                <p style="color:var(--text-3);margin:0">离线可用：解析器内置 12 类意图，断网时同样可以回答。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <span><b>数据来源</b>　B 站公开检索与详情接口，采集于 2026 年 12 月</span>
+      <span><b>样本</b>　4,891 条短剧正片 · 2026 年 1–11 月</span>
+      <span><b>口径</b>　播放与互动为采集时点快照，互动率上限截断至 100%</span>
+    </footer>
+  </main>
+</div>
+
+<script src="assets/echarts.min.js"></script>
+<script src="data/platform.js"></script>
+<script src="data/qa_prompt.js"></script>
+<!-- 问答翻译层：优先本机代理（老师 API），其次云端免密钥模型；二者都失败则回退本地规则 -->
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
